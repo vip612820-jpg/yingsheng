@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>限时福利 | 免费领取价值999元的专属大礼包</title>
+    <!-- 引入字体图标美化 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button, input {
+            border: none;
+            outline: none;
+            font-family: inherit;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 1. 顶部导航 - 固定置顶 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            z-index: 999;
+            padding: 12px 0;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2563eb; /* 主色调（蓝色，专业感） */
+        }
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+        }
+        .header-contact i {
+            color: #2563eb;
+            margin-right: 5px;
+        }
+
+        /* 2. 首屏引流区 - 核心抓客 */
+        .hero {
+            margin-top: 70px;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+        .hero .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1e293b;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .hero-title span {
+            color: #2563eb;
+        }
+        .hero-desc {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        /* 引流表单 - 核心转化入口 */
+        .hero-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+        .form-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-item {
+            margin-bottom: 15px;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-item input:focus {
+            border-color: #2563eb;
+        }
+        .form-btn {
+            width: 100%;
+            background: #2563eb;
+            color: #fff;
+            padding: 15px 0;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .form-btn:hover {
+            background: #1d4ed8;
+        }
+        .form-tip {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .hero-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .hero-img img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+        }
+
+        /* 3. 核心价值区 - 讲清福利/优势 */
+        .benefits {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 60px;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #2563eb;
+            margin: 15px auto 0;
+        }
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .benefit-item {
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .benefit-icon {
+            font-size: 40px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .benefit-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+        .benefit-desc {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* 4. 案例/口碑区 - 建立信任 */
+        .cases {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .cases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .case-item {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+        }
+        .case-user {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .case-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        .case-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .case-name {
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .case-content {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* 5. 紧迫感引流区 */
+        .urgency {
+            padding: 60px 0;
+            background: #2563eb;
+            color: #fff;
+            text-align: center;
+        }
+        .urgency-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .urgency-desc {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .urgency-btn {
+            background: #fff;
+            color: #2563eb;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .urgency-btn:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* 6. 底部再次引流区 */
+        .footer-cta {
+            padding: 80px 0;
+            background: #fff;
+            text-align: center;
+        }
+        .footer-cta-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+        .footer-cta-title span {
+            color: #2563eb;
+        }
+        .footer-cta-desc {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        .footer-cta-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .footer-cta-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .footer-cta-form button {
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 7. 页脚信息 - 合规必备 */
+        .footer {
+            padding: 40px 0;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .footer-left, .footer-right {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-right {
+            text-align: right;
+        }
+        .footer a {
+            color: #cbd5e1;
+            margin-left: 15px;
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer-copyright {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+            .urgency-title {
+                font-size: 24px;
+            }
+            .hero, .benefits, .cases {
+                padding: 40px 0;
+            }
+            .hero-form {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. 顶部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">XX优选 | 专注优质服务</div>
+            <div class="header-contact">
+                <span><i class="fas fa-phone"></i> 400-123-4567</span>
+                <span><i class="fas fa-clock"></i> 服务时间 9:00-18:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 首屏引流区（核心转化） -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <span class="hero-tag">限时福利 仅限前200名</span>
+                <h1 class="hero-title">免费领取<span>价值999元</span>专属大礼包<br>再享一对一专属咨询服务</h1>
+                <p class="hero-desc">无需付费，填写信息即可领取全套学习资料/服务方案，<br>专业顾问1对1解答你的问题，帮你快速解决核心需求！</p>
+                
+                <!-- 核心引流表单 -->
+                <div class="hero-form">
+                    <h3 class="form-title">立即领取专属福利</h3>
+                    <div class="form-item">
+                        <input type="text" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-item">
+                        <input type="tel" placeholder="请输入您的手机号" required>
+                    </div>
+                    <button class="form-btn">立即领取 ↓</button>
+                    <p class="form-tip">* 我们承诺：严格保护您的隐私，不会泄露给第三方</p>
+                </div>
+            </div>
+            <div class="hero-img">
+                <!-- 替换为你的福利/产品图片 -->
+                <img src="https://picsum.photos/450/400" alt="专属大礼包展示">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 核心价值区（讲清福利） -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">你将免费获得这些福利</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3 class="benefit-title">全套精品资料</h3>
+                    <p class="benefit-desc">整理100+份行业干货资料，覆盖核心知识点，省去你筛选资料的时间</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-comments"></i></div>
+                    <h3 class="benefit-title">1对1专属咨询</h3>
+                    <p class="benefit-desc">专业顾问一对一解答你的问题，定制专属解决方案，针对性解决痛点</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="benefit-title">专属交流社群</h3>
+                    <p class="benefit-desc">加入同行业交流群，结识更多同行，共享资源和经验，共同成长</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 案例/口碑区（建立信任） -->
+    <section class="cases">
+        <div class="container">
+            <h2 class="section-title">已有10000+人领取并受益</h2>
+            <div class="cases-list">
+                <div class="case-item">
+                    <div class="case-user">
+                        <div class="case-avatar">
+                            <img src="https://picsum.photos/50/50?random=1" alt="用户头像">
+                        </div>
+                        <div class="case-name">张先生 | 创业者</div>
+                    </div>
+                    <p class="case-content">领取的资料太实用了，解决了我创业中遇到的核心问题，顾问的1对1解答也很专业，少走了很多弯路！</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-user">
+                        <div class="case-avatar">
+                            <img src="https://picsum.photos/50/50?random=2" alt="用户头像">
+                        </div>
+                        <div class="case-name">李女士 | 职场人</div>
+                    </div>
+                    <p class="case-content">社群里认识了很多同行，交流的经验让我快速提升，资料也都是精华，性价比超高！</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-user">
+                        <div class="case-avatar">
+                            <img src="https://picsum.photos/50/50?random=3" alt="用户头像">
+                        </div>
+                        <div class="case-name">王先生 | 学生</div>
+                    </div>
+                    <p class="case-content">顾问的解答针对性很强，帮我理清了学习思路，资料也很全面，比自己找的靠谱多了！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 紧迫感引流区 -->
+    <section class="urgency">
+        <div class="container">
+            <h3 class="urgency-title">福利限时发放，仅剩最后3天！</h3>
+            <p class="urgency-desc">目前已有896人领取，剩余名额仅剩104个，领完即止！</p>
+            <button class="urgency-btn">立即领取福利</button>
+        </div>
+    </section>
+
+    <!-- 6. 底部再次引流区 -->
+    <section class="footer-cta">
+        <div class="container">
+            <h2 class="footer-cta-title">还没领取？<span>最后机会</span>抓紧报名！</h2>
+            <p class="footer-cta-desc">填写手机号，立即领取价值999元大礼包，无需任何费用</p>
+            <div class="footer-cta-form">
+                <input type="tel" placeholder="请输入您的手机号" required>
+                <button>立即领取</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 页脚信息（合规） -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-left">
+                <p>公司名称：XX科技有限公司</p>
+                <p>地址：XX市XX区XX路XX号</p>
+                <p>联系电话：400-123-4567</p>
+            </div>
+            <div class="footer-right">
+                <a href="#">关于我们</a>
+                <a href="#">服务条款</a>
+                <a href="#">隐私政策</a>
+                <a href="#">联系方式</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            © 2025 XX科技有限公司 版权所有 | 营业执照：XXXXXXX
+        </div>
+    </footer>
+</body>
+</html>
